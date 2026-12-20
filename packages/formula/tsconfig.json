@@ -1,0 +1,11 @@
+// The engine runs in Node and in the browser, so it uses neither's types.
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": "src",
+    "outDir": "dist",
+    "noImplicitOverride": true,
+    "types": []
+  },
+  "include": ["src"]
+}

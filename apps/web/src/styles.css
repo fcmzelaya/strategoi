@@ -181,3 +181,19 @@ button {
     border-bottom: 1px solid #d0d7de;
   }
 }
+
+/* A computed field: its value, then the formula that produced it. */
+.computed {
+  display: flex;
+  gap: 0.75rem;
+  align-items: baseline;
+}
+
+.computed output {
+  font-weight: 600;
+}
+
+.computed code {
+  color: #59636e;
+  font-size: 0.85em;
+}

@@ -41,6 +41,17 @@ type FieldProps = {
 function Field(props: FieldProps) {
   const { schema, value, path, form } = props;
 
+  const formula = schema["x-formula"];
+  if (formula) {
+    return (
+      <Row {...props}>
+        <span className="computed">
+          <output id={fieldId(path)}>{value === undefined ? "—" : String(value)}</output>
+          <code>= {formula}</code>
+        </span>
+      </Row>
+    );
+  }
   if (schema.const !== undefined || form.readOnly.includes(path)) {
     return (
       <Row {...props}>

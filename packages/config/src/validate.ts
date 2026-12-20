@@ -1,15 +1,12 @@
 import { Ajv2020, type ErrorObject } from "ajv/dist/2020.js";
 import type { Envelope } from "./envelope.js";
-import envelopeSchema from "./schemas/envelope.schema.json" with { type: "json" };
-import pipelineSchema from "./schemas/Pipeline.schema.json" with { type: "json" };
-
-// The schema for each kind's spec. Adding a kind = one schema file + one line here.
-const specSchemas: Record<string, object> = {
-  Pipeline: pipelineSchema,
-};
+import { envelopeSchema, specSchemas } from "./schemas.js";
 
 // allErrors: report every problem at once, not just the first one.
 const ajv = new Ajv2020({ allErrors: true });
+// Ajv rejects keywords it doesn't know. "x-formula" is ours: it doesn't
+// check anything, it marks a computed field (see compute.ts).
+ajv.addKeyword({ keyword: "x-formula", schemaType: "string" });
 // compile<Envelope> makes checkEnvelope a type guard: once it returns true,
 // TypeScript treats the checked value as an Envelope.
 const checkEnvelope = ajv.compile<Envelope>(envelopeSchema);

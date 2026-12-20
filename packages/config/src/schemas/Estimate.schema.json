@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://strategoi.dev/schemas/Estimate.schema.json",
+  "title": "Estimate spec",
+  "description": "A cost estimate. Cost is not typed in: its formula computes it from the other fields.",
+  "type": "object",
+  "required": ["hours", "rate", "contingency_pct"],
+  "additionalProperties": false,
+  "properties": {
+    "hours": { "type": "number", "minimum": 0, "title": "Hours" },
+    "rate": { "type": "number", "minimum": 0, "title": "Rate per hour" },
+    "contingency_pct": { "type": "number", "minimum": 0, "title": "Contingency %" },
+    "cost": {
+      "type": "number",
+      "title": "Cost",
+      "x-formula": "hours * rate * (1 + contingency_pct / 100)"
+    }
+  }
+}

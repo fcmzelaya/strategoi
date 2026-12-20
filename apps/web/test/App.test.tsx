@@ -72,6 +72,33 @@ describe("App", () => {
     expect(screen.getByRole("button", { name: "Save" })).toHaveProperty("disabled", true);
   });
 
+  it("recomputes a formula field as you type", async () => {
+    const estimate = {
+      kind: "Estimate",
+      id: "website",
+      version: 1,
+      label: "Website rebuild",
+      spec: { hours: 40, rate: 105, contingency_pct: 10, cost: 4620 },
+    };
+    vi.stubGlobal(
+      "fetch",
+      fakeServer({
+        "/api/configs": [{ kind: "Estimate", id: "website" }],
+        "/api/configs/Estimate/website": estimate,
+      }),
+    );
+    render(<App />);
+    fireEvent.click(await screen.findByRole("button", { name: /website/ }));
+    await screen.findByRole("heading", { name: "Website rebuild" });
+    expect(screen.getByLabelText(/Cost/).textContent).toBe("4620");
+
+    fireEvent.change(screen.getByLabelText(/Hours/), { target: { value: "50" } });
+    expect(screen.getByLabelText(/Cost/).textContent).toBe("5775"); // 50 × 105 × 1.10
+
+    fireEvent.change(screen.getByLabelText(/Hours/), { target: { value: "" } });
+    expect(screen.getByLabelText(/Cost/).textContent).toBe("—");
+  });
+
   it("says so when nothing is saved", async () => {
     vi.stubGlobal("fetch", fakeServer({ "/api/configs": [] }));
     render(<App />);

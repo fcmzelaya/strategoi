@@ -1,5 +1,5 @@
 import { fastify, type FastifyInstance } from "fastify";
-import { validateConfig } from "@strategoi/config";
+import { computeConfig, validateConfig } from "@strategoi/config";
 import { ConfigError, type Sink, type Source } from "@strategoi/io";
 
 // The server only knows "something it can load from and save to". Which one
@@ -36,7 +36,8 @@ export function buildApp(store: Store, options: { logger?: boolean } = {}): Fast
   // PUT /configs/Pipeline/text-to-svg with the config as the JSON body → saved.
   // PUT means "put this exact thing at this address": it creates or replaces.
   app.put<{ Params: RefParams }>("/configs/:kind/:id", async (request, reply) => {
-    const result = validateConfig(request.body);
+    // Computed fields are recomputed here, never taken from the request.
+    const result = validateConfig(computeConfig(request.body));
     if (!result.ok) throw new ConfigError("Invalid config", result.errors);
 
     const { kind, id } = request.params;

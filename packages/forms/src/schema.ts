@@ -11,6 +11,10 @@ export type JsonSchema = {
   pattern?: string;
   minimum?: number;
   minItems?: number;
+  // Our own keyword: the field is computed by this formula, not typed in.
+  // The form only shows it; whoever owns the value (the page, the server)
+  // runs the formula.
+  "x-formula"?: string;
 };
 
 // A problem to show next to a field. `path` is like "spec/steps/1";

@@ -95,4 +95,15 @@ describe("SchemaForm", () => {
     expect(input.getAttribute("aria-invalid")).toBe("true");
     expect(screen.getByText("must match pattern")).toBeTruthy();
   });
+
+  it("shows a computed field and its formula, with nothing to type in", () => {
+    const computed = {
+      type: "object",
+      properties: { a: { type: "number" }, total: { type: "number", "x-formula": "a * 2" } },
+    };
+    render(<SchemaForm schema={computed} value={{ a: 2, total: 4 }} onChange={() => {}} />);
+    expect(screen.getByLabelText(/total/).tagName).toBe("OUTPUT");
+    expect(screen.getByLabelText(/total/).textContent).toBe("4");
+    expect(screen.getByText("= a * 2")).toBeTruthy();
+  });
 });

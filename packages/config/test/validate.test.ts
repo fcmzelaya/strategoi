@@ -54,8 +54,8 @@ describe("validateConfig", () => {
     const result = validateConfig({ kind: "Invoice", id: "i", version: 1, spec: {} });
     expect(result).toEqual({
       ok: false,
-      errors: ['kind: unknown kind "Invoice" (known: Pipeline)'],
-      issues: [{ path: "kind", message: 'unknown kind "Invoice" (known: Pipeline)' }],
+      errors: ['kind: unknown kind "Invoice" (known: Estimate, Pipeline)'],
+      issues: [{ path: "kind", message: 'unknown kind "Invoice" (known: Estimate, Pipeline)' }],
     });
   });
 });

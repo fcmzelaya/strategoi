@@ -61,4 +61,14 @@ describe("server", () => {
     const response = await app.inject({ method: "GET", url: "/configs/Pipeline/..%2F..%2Fsecrets" });
     expect(response.statusCode).toBe(400);
   });
+
+  it("recomputes formula fields instead of trusting the request", async () => {
+    const estimate = JSON.parse(await readFile(new URL("../examples/estimate.json", import.meta.url), "utf8"));
+    const response = await put("/configs/Estimate/website", { ...estimate, spec: { ...estimate.spec, cost: 1 } });
+    expect(response.statusCode).toBe(200);
+    expect(response.json().spec.cost).toBe(4620); // 40 h × 105 × 1.10
+
+    const loaded = await app.inject({ method: "GET", url: "/configs/Estimate/website" });
+    expect(loaded.json().spec.cost).toBe(4620);
+  });
 });

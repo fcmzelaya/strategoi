@@ -1,0 +1,23 @@
+{
+  "name": "@strategoi/formula",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "The formula engine (SPEC.md), checked against finance-o-matic's Python engine by the corpus",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "decimal.js": "^10.6.0"
+  },
+  "devDependencies": {
+    "vitest": "^5.0.5"
+  }
+}

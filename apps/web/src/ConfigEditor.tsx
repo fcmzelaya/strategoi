@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent } from "react";
-import { schemaFor, validateConfig, type Envelope } from "@strategoi/config";
+import { computeConfig, schemaFor, validateConfig, type Envelope } from "@strategoi/config";
 import { SchemaForm } from "@strategoi/forms";
 import { ApiError, loadConfig, saveConfig, type ConfigRef } from "./api";
 
@@ -71,7 +71,8 @@ export function ConfigEditor({ configRef }: Props) {
         schema={schema}
         value={draft}
         onChange={(next) => {
-          setDraft(next);
+          // Formulas run on every change, so computed fields update as you type.
+          setDraft(computeConfig(next));
           setSaveState({ status: "idle" });
         }}
         issues={result.ok ? [] : result.issues}

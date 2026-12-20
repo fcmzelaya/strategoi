@@ -1,0 +1,21 @@
+// What other packages may use. Everything else in src/ is internal.
+export {
+  parseFormula,
+  evaluateExpression,
+  extractReferenceNames,
+  extractHistSpecs,
+  extractDependencyGraph,
+  detectCycles,
+  convertCurrency,
+  evaluateConcepts,
+  evaluateConceptById,
+  clearFormulaCache,
+  histKey,
+  FormulaEvaluationError,
+  FormulaSyntaxError,
+  FormulaCycleError,
+  type NumberMode,
+  type Compiled,
+  type ConceptIn,
+  type HistSpec,
+} from "./engine.js";

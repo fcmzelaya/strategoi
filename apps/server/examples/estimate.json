@@ -1,0 +1,11 @@
+{
+  "kind": "Estimate",
+  "id": "website",
+  "version": 1,
+  "label": "Website rebuild",
+  "spec": {
+    "hours": 40,
+    "rate": 105,
+    "contingency_pct": 10
+  }
+}
