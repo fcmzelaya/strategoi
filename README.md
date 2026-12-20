@@ -36,4 +36,8 @@ pnpm web
 ```
 
 Open http://localhost:5173. Vite serves the page and forwards `/api/...` to the API, so the
-page lists the saved configs and shows the one you click.
+page lists the saved configs and opens the one you click in a form.
+
+The form is drawn from the kind's JSON Schema by `@strategoi/forms`, and checked as you type by the
+same `validateConfig` from `@strategoi/config` that the server runs before it saves. Adding a kind
+means adding its schema; the form, the browser check and the server check all follow from it.

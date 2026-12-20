@@ -13,11 +13,26 @@ const pipeline = {
 };
 
 function fakeServer(routes: Record<string, unknown>) {
-  return vi.fn(async (url: string) => {
+  return vi.fn(async (url: string, init?: RequestInit) => {
+    // A PUT answers with what it was sent, like the real server does.
+    if (init?.method === "PUT") return Response.json(JSON.parse(String(init.body)));
     const body = routes[url];
     if (body === undefined) return new Response("{}", { status: 404, statusText: "Not Found" });
     return Response.json(body);
   });
+}
+
+const withPipeline = () =>
+  fakeServer({
+    "/api/configs": [{ kind: "Pipeline", id: "text-to-svg" }],
+    "/api/configs/Pipeline/text-to-svg": pipeline,
+  });
+
+async function openPipeline() {
+  render(<App />);
+  // findBy… waits for the text to appear (the fetch is async).
+  fireEvent.click(await screen.findByRole("button", { name: /text-to-svg/ }));
+  await screen.findByRole("heading", { name: "Text to SVG" });
 }
 
 afterEach(() => {
@@ -26,21 +41,35 @@ afterEach(() => {
 });
 
 describe("App", () => {
-  it("lists configs and shows the one you click", async () => {
-    vi.stubGlobal(
-      "fetch",
-      fakeServer({
-        "/api/configs": [{ kind: "Pipeline", id: "text-to-svg" }],
-        "/api/configs/Pipeline/text-to-svg": pipeline,
-      }),
-    );
-    render(<App />);
+  it("lists configs and opens the one you click in a form", async () => {
+    vi.stubGlobal("fetch", withPipeline());
+    await openPipeline();
+    expect(screen.getByDisplayValue("transforms.text_to_shapes")).toBeTruthy();
+  });
 
-    // findBy… waits for the text to appear (the fetch is async).
-    fireEvent.click(await screen.findByRole("button", { name: /text-to-svg/ }));
+  it("saves the edited config as JSON with a PUT", async () => {
+    const fetch = withPipeline();
+    vi.stubGlobal("fetch", fetch);
+    await openPipeline();
 
-    expect(await screen.findByRole("heading", { name: "Text to SVG" })).toBeTruthy();
-    expect(screen.getByText(/transforms\.text_to_shapes/)).toBeTruthy();
+    fireEvent.change(screen.getByLabelText(/label/), { target: { value: "Renamed" } });
+    fireEvent.click(screen.getByRole("button", { name: "Save" }));
+    await screen.findByText("Saved.");
+
+    const [url, init] = fetch.mock.lastCall!;
+    expect(url).toBe("/api/configs/Pipeline/text-to-svg");
+    expect(init?.method).toBe("PUT");
+    expect(JSON.parse(String(init?.body))).toEqual({ ...pipeline, label: "Renamed" });
+  });
+
+  it("checks the form with the shared validator before saving", async () => {
+    vi.stubGlobal("fetch", withPipeline());
+    await openPipeline();
+
+    fireEvent.change(screen.getByDisplayValue("transforms.text_to_shapes"), { target: { value: "tokenizer" } });
+
+    expect(screen.getByText(/must match pattern/)).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Save" })).toHaveProperty("disabled", true);
   });
 
   it("says so when nothing is saved", async () => {

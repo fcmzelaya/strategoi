@@ -10,7 +10,7 @@ body {
 
 .layout {
   display: grid;
-  grid-template-columns: 260px 1fr;
+  grid-template-columns: 260px minmax(0, 1fr);
   min-height: 100vh;
 }
 
@@ -83,4 +83,101 @@ pre {
 
 .error {
   color: #cf222e;
+}
+
+/* The form from @strategoi/forms. The package only sets class names; each
+   app decides how they look. */
+.schema-form {
+  display: grid;
+  gap: 0.75rem;
+  max-width: 640px;
+}
+
+.field {
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr);
+  align-items: center;
+  gap: 0.25rem 0.75rem;
+}
+
+.field .description,
+.field .issues {
+  grid-column: 2;
+}
+
+.field input[type="text"],
+.field input[type="number"] {
+  box-sizing: border-box;
+  width: 100%;
+  font: inherit;
+  padding: 0.35rem 0.5rem;
+  border: 1px solid #d0d7de;
+  border-radius: 6px;
+}
+
+input[aria-invalid="true"] {
+  border-color: #cf222e;
+  background: #fff5f5;
+}
+
+fieldset {
+  border: 1px solid #d0d7de;
+  border-radius: 6px;
+  padding: 0.75rem 1rem;
+}
+
+fieldset ol {
+  padding-left: 1.25rem;
+  display: grid;
+  gap: 0.5rem;
+}
+
+fieldset li {
+  display: flex;
+  gap: 0.5rem;
+  align-items: start;
+}
+
+fieldset li .field {
+  flex: 1;
+}
+
+.description {
+  color: #59636e;
+  font-size: 0.85em;
+  margin: 0;
+}
+
+.issues {
+  color: #cf222e;
+  font-size: 0.85em;
+  margin: 0;
+  padding-left: 1rem;
+}
+
+.actions {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  margin: 1rem 0;
+}
+
+button {
+  font: inherit;
+}
+
+.ok {
+  color: #1a7f37;
+}
+
+/* On a narrow window, the list goes above the form. */
+@media (max-width: 720px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  aside {
+    border-right: 0;
+    border-bottom: 1px solid #d0d7de;
+  }
 }

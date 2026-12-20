@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { parse } from "yaml";
-import { refErrors, validateConfig } from "../src/index.js";
+import { refErrors, schemaFor, validateConfig } from "../src/index.js";
 
 describe("refErrors", () => {
   it("accepts a reference that follows the envelope's rules", () => {
@@ -38,11 +38,36 @@ describe("validateConfig", () => {
     expect(result).toEqual({
       ok: false,
       errors: ['spec/steps/1: must match pattern "^(sources|transforms|sinks)\\.[a-z][a-z0-9_]*$"'],
+      issues: [
+        { path: "spec/steps/1", message: 'must match pattern "^(sources|transforms|sinks)\\.[a-z][a-z0-9_]*$"' },
+      ],
     });
+  });
+
+  it("points a missing field's issue at the field itself", () => {
+    const result = validateConfig({ kind: "Pipeline", id: "p", spec: {} });
+    expect(result.ok).toBe(false);
+    if (!result.ok) expect(result.issues).toEqual([{ path: "version", message: "is required" }]);
   });
 
   it("rejects a kind it has no schema for", () => {
     const result = validateConfig({ kind: "Invoice", id: "i", version: 1, spec: {} });
-    expect(result).toEqual({ ok: false, errors: ['kind: unknown kind "Invoice" (known: Pipeline)'] });
+    expect(result).toEqual({
+      ok: false,
+      errors: ['kind: unknown kind "Invoice" (known: Pipeline)'],
+      issues: [{ path: "kind", message: 'unknown kind "Invoice" (known: Pipeline)' }],
+    });
+  });
+});
+
+describe("schemaFor", () => {
+  it("puts the kind's spec schema inside the envelope", () => {
+    const schema = schemaFor("Pipeline") as { properties: Record<string, { const?: string; required?: string[] }> };
+    expect(schema.properties.kind?.const).toBe("Pipeline");
+    expect(schema.properties.spec?.required).toEqual(["steps"]);
+  });
+
+  it("has nothing for an unknown kind", () => {
+    expect(schemaFor("Invoice")).toBeUndefined();
   });
 });

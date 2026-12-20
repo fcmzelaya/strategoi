@@ -1,2 +1,2 @@
 export type { Envelope, Pipeline, PipelineSpec } from "./envelope.js";
-export { validateConfig, refErrors, kinds, type ValidationResult } from "./validate.js";
+export { validateConfig, schemaFor, refErrors, kinds, type Issue, type ValidationResult } from "./validate.js";

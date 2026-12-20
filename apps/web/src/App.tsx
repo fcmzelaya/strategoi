@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { listConfigs, type ConfigRef } from "./api";
 import { ConfigList } from "./ConfigList";
-import { ConfigView } from "./ConfigView";
+import { ConfigEditor } from "./ConfigEditor";
 
 // The page. It owns the state the two halves share: the list of configs and
 // which one is selected. Children get that state as props and report clicks
@@ -27,7 +27,7 @@ export function App() {
         {refs && <ConfigList refs={refs} selected={selected} onSelect={setSelected} />}
       </aside>
       <main>
-        {selected ? <ConfigView configRef={selected} /> : <p>Pick a config on the left.</p>}
+        {selected ? <ConfigEditor configRef={selected} /> : <p>Pick a config on the left.</p>}
       </main>
     </div>
   );
