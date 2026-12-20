@@ -1,0 +1,19 @@
+// The browser is not Node, so a few base settings change here:
+// - Vite bundles the code, so imports resolve the way a bundler does ("Bundler")
+//   and tsc only type-checks (noEmit); Vite writes the JavaScript.
+// - "DOM" gives types for document, fetch and window; Node's types are dropped.
+// - "jsx": the <tags> in .tsx files become React calls.
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "jsx": "react-jsx",
+    "types": ["vite/client"],
+    "noEmit": true,
+    "declaration": false,
+    "sourceMap": false
+  },
+  "include": ["src", "test"]
+}

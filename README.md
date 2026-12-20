@@ -28,3 +28,12 @@ curl -X PUT -H "Content-Type: application/json" --data @examples/text-to-svg.jso
 ```bash
 curl http://127.0.0.1:3000/configs
 ```
+
+With the API running, start the web page in a second terminal:
+
+```bash
+pnpm web
+```
+
+Open http://localhost:5173. Vite serves the page and forwards `/api/...` to the API, so the
+page lists the saved configs and shows the one you click.
