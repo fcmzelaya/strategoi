@@ -1,0 +1,19 @@
+{
+  "name": "@strategoi/server",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/main.js",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@strategoi/config": "workspace:*",
+    "@strategoi/io": "workspace:*",
+    "fastify": "^5.12.10"
+  },
+  "devDependencies": {
+    "vitest": "^5.0.5"
+  }
+}

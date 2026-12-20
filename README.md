@@ -17,3 +17,14 @@ pnpm build
 pnpm test
 pnpm start
 ```
+
+`pnpm start` runs the API on http://127.0.0.1:3000 and saves configs as YAML under
+`apps/server/data/` (set `PORT` and `DATA_DIR` to change them). Try it from `apps/server`:
+
+```bash
+curl -X PUT -H "Content-Type: application/json" --data @examples/text-to-svg.json http://127.0.0.1:3000/configs/Pipeline/text-to-svg
+```
+
+```bash
+curl http://127.0.0.1:3000/configs
+```

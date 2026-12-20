@@ -9,7 +9,7 @@
   "scripts": {
     "build": "pnpm -r build",
     "test": "pnpm build && pnpm -r test",
-    "start": "pnpm --filter @strategoi/hello-cli start"
+    "start": "pnpm --filter @strategoi/server start"
   },
   "devDependencies": {
     "@types/node": "^24.19.2",
