@@ -14,6 +14,7 @@ const base = "/api";
 export class ApiError extends Error {
   constructor(
     message: string,
+    readonly status: number,
     readonly errors: string[] = [],
   ) {
     super(message);
@@ -26,7 +27,7 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
   const response = await fetch(base + path, init);
   if (!response.ok) {
     const body = await response.json().catch(() => ({}));
-    throw new ApiError(`${response.status} ${response.statusText} for ${path}`, body.errors ?? []);
+    throw new ApiError(`${response.status} ${response.statusText} for ${path}`, response.status, body.errors ?? []);
   }
   return (await response.json()) as T;
 }

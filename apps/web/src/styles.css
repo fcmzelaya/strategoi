@@ -197,3 +197,97 @@ button {
   color: #59636e;
   font-size: 0.85em;
 }
+
+/* The canvas from @strategoi/graph. Like the form, the package only sets
+   class names. */
+.graph-scroll {
+  overflow: auto;
+  max-height: 70vh;
+  background: #fff;
+  border: 1px solid #d0d7de;
+  border-radius: 6px;
+}
+
+.graph-scroll svg {
+  display: block;
+  user-select: none;
+}
+
+.graph-hint {
+  color: #59636e;
+  font-size: 0.85em;
+  margin: 0.75rem 0 0.5rem;
+}
+
+.graph-node {
+  cursor: grab;
+  /* On touch, dragging a node moves the node instead of scrolling. */
+  touch-action: none;
+}
+
+.graph-node rect {
+  fill: #f6f8fa;
+  stroke: #8c959f;
+}
+
+.graph-node.selected rect {
+  fill: #ddf4ff;
+  stroke: #0969da;
+  stroke-width: 2;
+}
+
+.graph-node .title {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.graph-node .kind {
+  font-size: 11px;
+  fill: #59636e;
+}
+
+.graph-node .handle {
+  fill: #fff;
+  stroke: #0969da;
+  stroke-width: 2;
+  cursor: crosshair;
+}
+
+.graph-node.connecting .handle {
+  fill: #0969da;
+}
+
+.graph-edge {
+  cursor: pointer;
+}
+
+.graph-edge .line {
+  stroke: #8c959f;
+  stroke-width: 1.5;
+}
+
+.graph-edge.selected .line {
+  stroke: #0969da;
+  stroke-width: 2.5;
+}
+
+.graph-node:focus,
+.graph-edge:focus {
+  outline: none;
+}
+
+.graph-node:focus-visible > rect,
+.graph-node .handle:focus-visible,
+.graph-edge:focus-visible .line {
+  stroke: #bf8700;
+  stroke-width: 3;
+}
+
+.views button[aria-pressed="true"] {
+  font-weight: 600;
+  background: #ddf4ff;
+}
+
+.views {
+  margin-bottom: 0.75rem;
+}

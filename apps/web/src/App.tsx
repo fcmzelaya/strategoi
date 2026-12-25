@@ -18,6 +18,12 @@ export function App() {
     listConfigs().then(setRefs, (e: unknown) => setError(String(e)));
   }, []);
 
+  // Shows a config that was just created: refresh the list, then select it.
+  async function open(ref: ConfigRef) {
+    setRefs(await listConfigs());
+    setSelected(ref);
+  }
+
   return (
     <div className="layout">
       <aside>
@@ -27,7 +33,7 @@ export function App() {
         {refs && <ConfigList refs={refs} selected={selected} onSelect={setSelected} />}
       </aside>
       <main>
-        {selected ? <ConfigEditor configRef={selected} /> : <p>Pick a config on the left.</p>}
+        {selected ? <ConfigEditor configRef={selected} onOpen={open} /> : <p>Pick a config on the left.</p>}
       </main>
     </div>
   );

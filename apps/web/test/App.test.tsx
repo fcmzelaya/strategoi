@@ -99,6 +99,40 @@ describe("App", () => {
     expect(screen.getByLabelText(/Cost/).textContent).toBe("—");
   });
 
+  it("makes a graph copy of a pipeline, edits a node, and saves it", async () => {
+    // This fake server remembers what was PUT, so the copy can be loaded back.
+    const store: Record<string, unknown> = { "/api/configs/Pipeline/text-to-svg": pipeline };
+    const fetch = vi.fn(async (url: string, init?: RequestInit) => {
+      if (init?.method === "PUT") store[url] = JSON.parse(String(init.body));
+      if (url === "/api/configs") {
+        return Response.json(Object.keys(store).map((key) => ({ kind: key.split("/")[3], id: key.split("/")[4] })));
+      }
+      return url in store ? Response.json(store[url]) : new Response("{}", { status: 404 });
+    });
+    vi.stubGlobal("fetch", fetch);
+    await openPipeline();
+
+    fireEvent.click(screen.getByRole("button", { name: "Make a graph copy" }));
+    const node = await screen.findByRole("button", { name: "Node svg_file" });
+    expect(store["/api/configs/Pipeline/text-to-svg"]).toEqual(pipeline);
+
+    fireEvent.keyDown(node, { key: "Enter" }); // select it
+    fireEvent.change(screen.getByLabelText(/kind/), { target: { value: "Not a kind" } });
+    expect(screen.getByRole("button", { name: "Save" })).toHaveProperty("disabled", true);
+    fireEvent.change(screen.getByLabelText(/kind/), { target: { value: "sinks.json_file" } });
+
+    // The form view edits the same draft.
+    fireEvent.click(screen.getByRole("button", { name: "Form" }));
+    expect(screen.getByDisplayValue("sinks.json_file")).toBeTruthy();
+
+    fireEvent.click(screen.getByRole("button", { name: "Save" }));
+    await screen.findByText("Saved.");
+    expect(store["/api/configs/Graph/text-to-svg"]).toMatchObject({
+      kind: "Graph",
+      spec: { nodes: [{ id: "text_file" }, { id: "text_to_shapes" }, { id: "svg_file", kind: "sinks.json_file" }] },
+    });
+  });
+
   it("says so when nothing is saved", async () => {
     vi.stubGlobal("fetch", fakeServer({ "/api/configs": [] }));
     render(<App />);

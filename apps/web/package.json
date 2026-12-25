@@ -12,6 +12,7 @@
   "dependencies": {
     "@strategoi/config": "workspace:*",
     "@strategoi/forms": "workspace:*",
+    "@strategoi/graph": "workspace:*",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },

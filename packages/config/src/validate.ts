@@ -1,5 +1,6 @@
 import { Ajv2020, type ErrorObject } from "ajv/dist/2020.js";
 import type { Envelope } from "./envelope.js";
+import { specRules } from "./rules.js";
 import { envelopeSchema, specSchemas } from "./schemas.js";
 
 // allErrors: report every problem at once, not just the first one.
@@ -40,6 +41,10 @@ export function validateConfig(data: unknown): ValidationResult {
   }
   if (!checkKind(data.spec)) {
     return failed(checkKind.errors, "spec");
+  }
+  const issues = specRules[data.kind]?.(data.spec as never) ?? [];
+  if (issues.length > 0) {
+    return { ok: false, errors: issues.map((i) => `${i.path}: ${i.message}`), issues };
   }
   return { ok: true, config: data };
 }

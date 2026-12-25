@@ -14,3 +14,24 @@ export interface PipelineSpec {
 }
 
 export type Pipeline = Envelope<PipelineSpec> & { kind: "Pipeline" };
+
+// A graph: boxes with a position, and arrows between them by node id.
+export interface GraphNode {
+  id: string;
+  kind: string;
+  label?: string;
+  x: number;
+  y: number;
+}
+
+export interface GraphEdge {
+  from: string;
+  to: string;
+}
+
+export interface GraphSpec {
+  nodes: GraphNode[];
+  edges: GraphEdge[];
+}
+
+export type Graph = Envelope<GraphSpec> & { kind: "Graph" };

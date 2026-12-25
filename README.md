@@ -50,3 +50,8 @@ computed value sent by a client is never trusted. To try it, save the example es
 ```bash
 curl -X PUT -H "Content-Type: application/json" --data @examples/estimate.json http://127.0.0.1:3000/configs/Estimate/website
 ```
+
+A `Graph` config opens as a drawing (`@strategoi/graph`): drag nodes, drag from the dot under a node
+to connect it to another, and edit the selected node in the form below. The Form button shows the
+same draft as a form. The YAML is the source of truth; the SVG is only a view of it. To get a first
+graph, open a Pipeline and click "Make a graph copy". The pipeline itself doesn't change.

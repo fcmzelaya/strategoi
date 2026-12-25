@@ -1,0 +1,14 @@
+// Browser code compiled by tsc into dist/, so any app can import it.
+// Unlike apps/web, tsc writes the JavaScript here (no noEmit), because a
+// package is consumed by other builds, not served directly.
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": "src",
+    "outDir": "dist",
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "jsx": "react-jsx",
+    "types": []
+  },
+  "include": ["src"]
+}
